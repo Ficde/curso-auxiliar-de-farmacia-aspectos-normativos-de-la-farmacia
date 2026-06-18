@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Espacio de Repaso - FICDE</title>
+    <title>Espacio de Repaso - MOD Obras Sociales y Aspectos Normativos de los Medicamentos</title>
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
         :root {
@@ -100,6 +100,7 @@
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
             gap: 20px;
+            justify-content: center;
         }
 
         .block-card {
@@ -110,6 +111,8 @@
             transition: all 0.3s ease;
             position: relative;
             border: 2px solid transparent;
+            max-width: 400px;
+            margin: 0 auto;
         }
 
         .block-card:hover {
@@ -128,7 +131,14 @@
 
         .block-title { color: var(--ficde-azul-dark); font-size: 1.3rem; font-weight: 700; margin-bottom: 10px; }
 
-        .block-desc { color: var(--texto-secundario); font-size: 0.9rem; line-height: 1.5; }
+        .block-desc { 
+            color: var(--texto-secundario); 
+            font-size: 0.9rem; 
+            line-height: 1.5; 
+            word-wrap: break-word;
+            word-break: break-word;
+            overflow-wrap: break-word;
+        }
 
         .activity-screen {
             display: none;
@@ -158,6 +168,9 @@
             margin-top: 20px;
             position: relative;
             text-align: left;
+            word-wrap: break-word;
+            word-break: break-word;
+            overflow-wrap: break-word;
         }
 
         .tutor-bubble::after {
@@ -191,7 +204,14 @@
 
         .act-title { font-size: 1.8rem; color: var(--ficde-azul-dark); margin: 15px 0; font-weight: 800; }
 
-        .act-instruction { font-size: 1.1rem; color: var(--texto-secundario); margin-bottom: 30px; }
+        .act-instruction { 
+            font-size: 1.1rem; 
+            color: var(--texto-secundario); 
+            margin-bottom: 30px; 
+            word-wrap: break-word;
+            word-break: break-word;
+            overflow-wrap: break-word;
+        }
 
         .student-input {
             width: 100%;
@@ -336,7 +356,7 @@
 </head>
 
 <body>
-    <!-- AUDIOS MP3 - Todos en la misma carpeta -->
+    <!-- AUDIOS MP3 -->
     <audio id="bgMusic" loop preload="auto">
         <source src="chill-study-desk-focus-concentration-lofi-451180.mp3" type="audio/mpeg">
     </audio>
@@ -363,7 +383,7 @@
                 <img src="logo.png" alt="FICDE" class="logo-img" onerror="this.style.display='none'; document.getElementById('altLogo').style.display='block'">
                 <h2 id="altLogo" style="display:none; color:white; font-weight:800;">FICDE</h2>
             </div>
-            <div class="module-tag">Módulo Aspectos Normativos de la Farmacia</div>
+            <div class="module-tag">Módulo: Obras Sociales y Aspectos Normativos de los Medicamentos</div>
         </header>
 
         <div id="selectionScreen">
@@ -372,32 +392,32 @@
                     <img src="personaje.gif" alt="Fede">
                 </div>
                 <h1 class="welcome-title">Espacio de Repaso Interactivo</h1>
-                <p style="color: var(--texto-secundario); font-size: 1.1rem;">Donde el conocimiento se convierte en acción</p>
+                <p style="color: var(--texto-secundario); font-size: 1.1rem;">Leyes de medicamentos, validación de recetas y obras sociales</p>
             </div>
 
             <div class="blocks-grid">
                 <div class="block-card" onclick="startModule('sintesis')">
                     <div class="block-icon">🧠</div>
                     <div class="block-title">Síntesis</div>
-                    <div class="block-desc">Medicamento, principio activo y excipiente, especialidad y genérico, tipos de venta y riesgo-beneficio.</div>
+                    <div class="block-desc">Conceptos de obra social, prepagas, validación, leyes de medicamentos y categorías de venta.</div>
                 </div>
 
                 <div class="block-card" onclick="startModule('analisis')">
                     <div class="block-icon">🔍</div>
                     <div class="block-title">Análisis Crítico</div>
-                    <div class="block-desc">Formas farmacéuticas, liberación modificada, requisitos de venta libre y uso de genéricos.</div>
+                    <div class="block-desc">Errores en recetas, bioequivalencia, riesgos de venta libre, control de psicotrópicos y auditoría.</div>
                 </div>
 
                 <div class="block-card" onclick="startModule('escenarios')">
                     <div class="block-icon">🎬</div>
                     <div class="block-title">Escenarios</div>
-                    <div class="block-desc">Casos de sustitución, riesgo-beneficio, venta libre responsable y manejo de recetas y libros.</div>
+                    <div class="block-desc">Atención de recetas PAMI, manejo de psicotrópicos, validación on-line y cierre de presentaciones.</div>
                 </div>
 
                 <div class="block-card" onclick="startModule('practica')">
                     <div class="block-icon">⚡</div>
                     <div class="block-title">Práctica</div>
-                    <div class="block-desc">Clasificar condiciones de venta, aconsejar OTC, reconocer formas y envases y registrar recetas.</div>
+                    <div class="block-desc">Llenado de libros oficiales, pegado de troqueles, facturación y validación técnica.</div>
                 </div>
             </div>
         </div>
@@ -448,7 +468,7 @@
 
         function unlockAudio() {
             if (audioUnlocked) return;
-            [clickSoundEl, successSoundEl, hoverSoundEl].forEach(a => {
+            Object.values(audioFiles).forEach(a => {
                 a.volume = 0;
                 const p = a.play();
                 if (p) p.then(() => { a.pause(); a.currentTime = 0; a.volume = 1; }).catch(()=>{});
@@ -494,614 +514,548 @@
 
         // ===== NORMALIZACIÓN DE TEXTO =====
         function normalizar(txt) {
-            return txt
-                .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
-                .toLowerCase();
+            return txt.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
         }
 
-       // ===== ACTIVIDADES: MÓDULO 5 – ASPECTOS NORMATIVOS DE LA FARMACIA (según manual) ===
-const modules = {
-
-    // ===================== SÍNTESIS =====================
-    sintesis: [
-        {
-            type: 'text',
-            badge: 'Medicamento',
-            title: 'Definición de medicamento',
-            instruction: 'Con tus palabras: ¿qué es un medicamento según la definición normativa?',
-            validation: (raw) => {
-                const v = normalizar(raw);
-                return (
-                    (v.includes('prevencion') || v.includes('prevención') || v.includes('diagnost') || v.includes('tratam') || v.includes('estado patológ') || v.includes('estado patolog')) &&
-                    (v.includes('modific') || v.includes('sistema fisiolog') || v.includes('beneficio') || v.includes('persona'))
-                );
-            },
-            tutor: 'Pensá en un producto farmacéutico que sirve para prevenir, diagnosticar o tratar enfermedades, o modificar funciones del cuerpo en beneficio del paciente.',
-            explanation: 'Un medicamento es una preparación farmacéutica utilizada para la prevención, diagnóstico o tratamiento de enfermedades o para modificar sistemas fisiológicos en beneficio de la persona a la que se administra.'
-        },
-        {
-            type: 'checklist',
-            badge: 'Componentes',
-            title: 'Composición básica del medicamento',
-            instruction: 'Selecciona elementos que forman parte de la composición de un medicamento.',
-            items: [
-                { text: 'Uno o más principios activos', correct: true },
-                { text: 'Excipientes o vehículos', correct: true },
-                { text: 'Decoraciones sin función farmacéutica', correct: false },
-                { text: 'Colorantes y saborizantes como excipientes posibles', correct: true }
+        // ===== ACTIVIDADES =====
+        const modules = {
+            sintesis: [
+                {
+                    type: 'text',
+                    badge: 'fundamentos del sistema',
+                    title: 'definición de obra social',
+                    instruction: 'define qué es una obra social y su relación con la seguridad social.',
+                    tutor: 'piensa en el beneficio constitucional que poseen los trabajadores en relación de dependencia.',
+                    explanation: 'es una entidad que brinda cobertura asistencial dentro de los beneficios de la seguridad social.',
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ['entid', 'cobert', 'segur', 'asist', 'benefici', 'soci'];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'text',
+                    badge: 'procesos de farmacia',
+                    title: 'validación de recetas',
+                    instruction: 'explica en qué consiste el proceso de validar una receta en el punto de venta.',
+                    tutor: 'considera el procedimiento que se realiza en tiempo real mediante el software de gestión.',
+                    explanation: 'validar es someter la receta a un proceso de auditoría y autorización mediante el sistema de gestión.',
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ['auditor', 'autoriz', 'sistem', 'valid', 'recet', 'gest'];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'checklist',
+                    badge: 'entidades de salud',
+                    title: 'ejemplos de obras sociales',
+                    instruction: 'identifica los ejemplos de obras sociales o prepagas.',
+                    items: [
+                        { text: 'PAMI', correct: true },
+                        { text: 'APROSS', correct: true },
+                        { text: 'SWISS MEDICAL', correct: true },
+                        { text: 'OSDE', correct: true },
+                        { text: 'ANMAT', correct: false }
+                    ].sort(() => Math.random() - 0.5),
+                    tutor: 'busca instituciones que presten servicios sanitarios a trabajadores o jubilados.',
+                    explanation: 'entidades como PAMI, APROSS y OSDE brindan servicios de salud bajo diferentes marcos de gestión.'
+                },
+                {
+                    type: 'text',
+                    badge: 'normativa legal',
+                    title: 'definición de medicamento',
+                    instruction: 'resume la definición legal de medicamento según la Ley 16.463.',
+                    tutor: 'enfócate en la finalidad del producto farmacéutico respecto a la enfermedad.',
+                    explanation: 'es toda preparación empleada para la prevención, diagnóstico o tratamiento de un estado patológico.',
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ['prepar', 'diagnost', 'trat', 'prevenc', 'patolog', 'medic'];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'blanks',
+                    anyOrder: false,
+                    badge: 'composición farmacéutica',
+                    title: 'estructura del medicamento',
+                    instruction: 'Completar la frase.<br><br>un medicamento consta de uno o varios ______ activos más un ______ que sirve de ______.',
+                    blanks: ['principios', 'excipiente', 'vehículo'],
+                    tutor: 'diferencia entre la sustancia que genera el efecto y la que le da estabilidad.',
+                    explanation: 'los principios activos se combinan con un excipiente que actúa como vehículo para asegurar la eficacia.'
+                },
+                {
+                    type: 'text',
+                    badge: 'política sanitaria',
+                    title: 'nombre genérico',
+                    instruction: 'detalla qué se entiende por nombre genérico de un fármaco según la autoridad sanitaria.',
+                    tutor: 'busca el nombre adoptado por la OMS o la autoridad nacional para una droga farmacéutica.',
+                    explanation: 'es la denominación de un principio activo adoptada por la autoridad sanitaria nacional.',
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ['denomin', 'princip', 'activ', 'autorid', 'sanit', 'nacion', 'gener'];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'checklist',
+                    badge: 'mercado farmacéutico',
+                    title: 'especialidad medicinal',
+                    instruction: 'identifica las características que definen a una especialidad medicinal o farmacéutica.',
+                    items: [
+                        { text: 'Nombre convencional', correct: true },
+                        { text: 'Envasado uniforme', correct: true },
+                        { text: 'Acción terapéutica comprobable', correct: true },
+                        { text: 'Elaboración casera espontánea', correct: false }
+                    ].sort(() => Math.random() - 0.5),
+                    tutor: 'busca medicamentos preparados industrialmente con composición cuantitativa definida.',
+                    explanation: 'posee un nombre convencional y se presenta envasado con una acción terapéutica verificable.'
+                },
+                {
+                    type: 'text',
+                    badge: 'categorías de expendio',
+                    title: 'medicamentos de venta libre',
+                    instruction: 'explica el concepto de medicamento de venta libre y su margen de seguridad.',
+                    tutor: 'piensa en dolencias que no exigen intervención médica obligatoria y tienen bajo riesgo.',
+                    explanation: 'no requieren prescripción médica para aliviar dolencias por su amplio margen de seguridad.',
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ['prescrip', 'alivi', 'segur', 'vent', 'libr', 'marg', 'medic'];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'traffic',
+                    badge: 'sustitución de fármacos',
+                    title: 'bioequivalencia',
+                    instruction: 'Marca afirmaciones correctas sobre el reemplazo de marcas comerciales.',
+                    items: [
+                        { text: 'El farmacéutico puede reemplazar una marca con acuerdo del paciente.', color: 'green' },
+                        { text: 'La sustitución no requiere que los fármacos sean bioequivalentes.', color: 'red' },
+                        { text: 'El médico puede prohibir la sustitución con la frase "no sustituir".', color: 'green' },
+                        { text: 'Los medicamentos genéricos son siempre más caros que los éticos.', color: 'red' }
+                    ].sort(() => Math.random() - 0.5),
+                    tutor: 'asocia la decisión de compra del paciente con el asesoramiento profesional del farmacéutico.',
+                    explanation: 'el farmacéutico asesora en la sustitución asegurando que los productos sean bioequivalentes con la marca recetada.'
+                },
+                {
+                    type: 'text',
+                    badge: 'control estatal',
+                    title: 'rol de la ANMAT',
+                    instruction: 'puntualiza la función de la ANMAT respecto a los productos destinados a la salud humana.',
+                    tutor: 'identifica la entidad que depende del Ministerio de Salud y controla medicamentos y alimentos.',
+                    explanation: 'actúa como órgano de aplicación para la regulación de los productos bajo las leyes vigentes.',
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ['organo', 'regulacion', 'leyes', 'aplicacion', 'producto', 'salud'];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                }
             ],
-            tutor: 'Recordá que hay sustancias activas y otras inertes que dan forma, estabilidad, sabor y volumen.',
-            explanation: 'Los medicamentos contienen principios activos farmacológicamente activos y excipientes inertes que sirven de vehículo, dan estabilidad, forma, color y sabor.'
-        },
-        {
-            type: 'traffic',
-            badge: 'Genérico',
-            title: 'Nombre genérico',
-            instruction: 'Marca en verde las afirmaciones correctas sobre el nombre genérico.',
-            items: [
-                { text: 'Identifica al principio activo o combinación a dosis fijas', color: 'green' },
-                { text: 'Es recomendado por la OMS como denominación común internacional', color: 'green' },
-                { text: 'Siempre coincide con el nombre comercial elegido por el laboratorio', color: 'red' },
-                { text: 'Debe figurar en envases, rótulos y prospectos de medicamentos registrados', color: 'green' }
+            analisis: [
+                {
+                    type: 'text',
+                    badge: 'fallas en la prescripción',
+                    title: 'irregularidades de tinta',
+                    instruction: 'analiza el procedimiento a seguir ante una receta que presenta diferentes tintas en su confección.',
+                    tutor: 'considera la leyenda que el médico debe colocar para validar la irregularidad.',
+                    explanation: 'se debe informar al afiliado que el médico debe hacer la salvedad con su firma y sello.',
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ['inform', 'salv', 'firm', 'sell', 'med', 'afili'];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'text',
+                    badge: 'dilemas de dispensa',
+                    title: 'ética de la sustitución',
+                    instruction: 'evalúa el impacto de separar la decisión clínica del acto comercial según el Decreto 486/02.',
+                    tutor: 'reflexiona sobre el derecho del paciente a elegir en función del costo del producto.',
+                    explanation: 'busca otorgar al paciente la decisión de compra según el precio para lograr transparencia.',
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ['decis', 'preci', 'transparen', 'compr', 'pacien', 'cost'];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'checklist',
+                    badge: 'seguridad del consumidor',
+                    title: 'riesgos de medicamentos OTC',
+                    instruction: 'identifica los requisitos de seguridad que debe cumplir un fármaco para ser de venta libre (OTC).',
+                    items: [
+                        { text: 'Amplio margen terapéutico', correct: true },
+                        { text: 'No generar dependencia', correct: true },
+                        { text: 'Vía exclusivamente oral o tópica', correct: true },
+                        { text: 'Posibilidad de uso inyectable', correct: false }
+                    ].sort(() => Math.random() - 0.5),
+                    tutor: 'busca las condiciones que minimizan el daño ante una administración voluntaria excesiva.',
+                    explanation: 'deben tener un amplio margen terapéutico y no generar dependencia ni ser de uso inyectable.'
+                },
+                {
+                    type: 'text',
+                    badge: 'vigilancia sanitaria',
+                    title: 'control de psicofármacos especiales',
+                    instruction: 'describe la importancia de la receta oficial archivada por triplicado para estupefacientes.',
+                    tutor: 'piensa en por qué se requieren tres cuerpos y la intervención del Ministerio de Salud.',
+                    explanation: 'utiliza formularios oficiales para un mayor control y vigilancia de sustancias peligrosas.',
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ['formul', 'control', 'vigil', 'ofici', 'sustanc', 'peligr'];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'blanks',
+                    anyOrder: false,
+                    badge: 'tipos de recetas legales',
+                    title: 'clasificación por riesgo',
+                    instruction: 'Completar la frase.<br><br>la receta ______ no requiere control gubernamental, mientras la ______ debe ser asentada en ______ oficiales.',
+                    blanks: ['simple', 'archivada', 'libros'],
+                    tutor: 'diferencia entre medicamentos sin riesgo considerable y aquellos bajo vigilancia de psicotrópicos.',
+                    explanation: 'la receta simple es para fármacos comunes y la archivada se registra obligatoriamente en libros oficiales.'
+                },
+                {
+                    type: 'text',
+                    badge: 'economía farmacéutica',
+                    title: 'presentación hospitalaria',
+                    instruction: 'analiza la ventaja de fraccionar medicamentos en presentación hospitalaria para el paciente.',
+                    tutor: 'piensa en las cajas de gran cantidad de comprimidos que se dividen por blíster.',
+                    explanation: 'son genéricos que fraccionamos por blíster para ofrecer una opción más económica al público.',
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ['gener', 'fraccion', 'econ', 'blist', 'opc', 'publi'];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'checklist',
+                    badge: 'auditoría de gestión',
+                    title: 'causas de rechazo de lotes',
+                    instruction: 'identifica factores que invalidan la presentación de una receta ante la obra social.',
+                    items: [
+                        { text: 'Falta de troquel', correct: true },
+                        { text: 'Ticket fiscal no adherido', correct: true },
+                        { text: 'Firma de farmacéutico omitida', correct: true },
+                        { text: 'Uso de nombre genérico', correct: false }
+                    ].sort(() => Math.random() - 0.5),
+                    tutor: 'busca los requisitos obligatorios de acondicionamiento para el cobro de la prestación.',
+                    explanation: 'la falta de troquel, el ticket no adherido o la ausencia de firma impiden el cobro.'
+                },
+                {
+                    type: 'text',
+                    badge: 'procesos administrativos',
+                    title: 'gerenciamiento de convenios',
+                    instruction: 'explica el rol de las gerenciadoras como Farmalink en el sistema de obras sociales.',
+                    tutor: 'considera quién realiza la autorización en tiempo real y maneja los padrones de prestadores.',
+                    explanation: 'realizan la auditoría en tiempo real y la gestión integral de los convenios farmacéuticos.',
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ['auditor', 'gest', 'conven', 'tiemp', 'real', 'integr', 'farmac'];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'traffic',
+                    badge: 'validez documental',
+                    title: 'fotocopias de recetas',
+                    instruction: 'Marca afirmaciones sobre la aceptación de copias en la farmacia.',
+                    items: [
+                        { text: 'No se deben aceptar fotocopias de las recetas.', color: 'green' },
+                        { text: 'La receta original tiene carácter de documento legal.', color: 'green' },
+                        { text: 'Las obras sociales aceptan copias para la liquidación.', color: 'red' },
+                        { text: 'Las recetas digitales no requieren impresión física nunca.', color: 'red' }
+                    ].sort(() => Math.random() - 0.5),
+                    tutor: 'reflexiona sobre la necesidad del documento original para acciones legales y cobros efectivos.',
+                    explanation: 'las fotocopias no son válidas pues la receta original es el único documento legal de cobro.'
+                },
+                {
+                    type: 'text',
+                    badge: 'responsabilidad profesional',
+                    title: 'asesoramiento al paciente',
+                    instruction: 'analiza el deber del farmacéutico respecto a la información de precios y principios activos.',
+                    tutor: 'busca la obligación legal de mostrar todas las opciones con la misma composición.',
+                    explanation: 'es obligatorio informar todas las especialidades con el mismo principio y sus distintos precios.',
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ['inform', 'princip', 'preci', 'oblig', 'especial', 'distin'];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                }
             ],
-            tutor: 'Pensá en la denominación del principio activo aceptada por la autoridad sanitaria y la OMS.',
-            explanation: 'El nombre genérico es la denominación del principio activo recomendada por la autoridad sanitaria o la OMS y debe figurar en envases, rótulos y prospectos.'
-        },
-        {
-            type: 'text',
-            badge: 'Especialidad',
-            title: 'Especialidad medicinal',
-            instruction: 'Define qué se entiende por especialidad medicinal o farmacéutica.',
-            validation: (raw) => {
-                const v = normalizar(raw);
-                return (
-                    v.includes('nombre comercial') ||
-                    v.includes('nombre convencional') ||
-                    v.includes('envasado') ||
-                    v.includes('distribuci') ||
-                    v.includes('composici') ||
-                    v.includes('accion terapeu') ||
-                    v.includes('acción terapeu')
-                );
-            },
-            tutor: 'Pensá en un medicamento preparado y envasado de manera uniforme, con nombre comercial o genérico, composición definida y acción terapéutica comprobable.',
-            explanation: 'La especialidad medicinal es un medicamento designado por un nombre convencional o genérico, preparado y envasado uniformemente, con composición definida y acción terapéutica comprobable.'
-        },
-        {
-            type: 'checklist',
-            badge: 'Venta libre',
-            title: 'Medicamentos de venta libre',
-            instruction: 'Selecciona características propias de los medicamentos de venta libre.',
-            items: [
-                { text: 'No requieren receta para su adquisición', correct: true },
-                { text: 'Se usan en síntomas leves y autolimitados', correct: true },
-                { text: 'No deben generar dependencia ni ser susceptibles de abuso', correct: true },
-                { text: 'Siempre se destinan a población pediátrica exclusivamente', correct: false }
+            escenarios: [
+                {
+                    type: 'text',
+                    badge: 'atención de afiliados',
+                    title: 'receta electrónica de PAMI',
+                    instruction: 'describe cómo debe proceder el auxiliar ante una receta digital de PAMI donde no hay papel físico inicial.',
+                    tutor: 'considera el documento que se genera tras la validación en IMED y que sirve para pegar troqueles.',
+                    explanation: 'se autoriza on-line y el único comprobante físico válido es el CAD generado por el sistema.',
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ['autoriz', 'comprob', 'cad', 'onlin', 'fisic', 'valid', 'sistem'];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'traffic',
+                    badge: 'verificación de identidad',
+                    title: 'requisitos para el expendio',
+                    instruction: 'Marca afirmaciones correctas al recibir una receta manual.',
+                    items: [
+                        { text: 'Exigir credencial identificatoria y documento al afiliado.', color: 'green' },
+                        { text: 'Comprobar el número de afiliado anotado por el médico.', color: 'green' },
+                        { text: 'La fecha de prescripción no importa si el paciente tiene dolor.', color: 'red' },
+                        { text: 'El sello del médico puede omitirse si la firma es clara.', color: 'red' }
+                    ].sort(() => Math.random() - 0.5),
+                    tutor: 'sigue los pasos de seguridad para verificar la validez y vigencia del beneficio antes del expendio.',
+                    explanation: 'se debe exigir la credencial, verificar el número de afiliado y la fecha de la receta.'
+                },
+                {
+                    type: 'text',
+                    badge: 'gestión de estupefacientes',
+                    title: 'vales de compra oficial',
+                    instruction: 'relata el procedimiento para que la farmacia adquiera psicotrópicos o estupefacientes a sus proveedores.',
+                    tutor: 'piensa en los documentos que otorga el Ministerio de Salud y la nueva modalidad tecnológica.',
+                    explanation: 'requiere formularios oficiales llamados vales, que actualmente pueden generarse de forma digital.',
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ['formul', 'val', 'digit', 'ofici', 'requier', 'gener'];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'checklist',
+                    badge: 'procesos on-line',
+                    title: 'problemas de validación',
+                    instruction: 'un sistema de facturación falla. Identifica qué alternativas tiene la farmacia para autorizar la receta.',
+                    items: [
+                        { text: 'Página web del gerenciador (IMED/CSF)', correct: true },
+                        { text: 'Validadores institucionales (SIAFAR)', correct: true },
+                        { text: 'No autorizar y cobrar total', correct: false },
+                        { text: 'Validar manualmente en papel', correct: false }
+                    ].sort(() => Math.random() - 0.5),
+                    tutor: 'busca los sitios web externos que permiten realizar la auditoría cuando el software de gestión no conecta.',
+                    explanation: 'se puede recurrir a la página web del gerenciador o a sistemas como SIAFAR para validar.'
+                },
+                {
+                    type: 'text',
+                    badge: 'veterinaria oficial',
+                    title: 'psicotrópicos para animales',
+                    instruction: 'explica cómo se deben dispensar psicotrópicos Lista III y IV destinados a uso veterinario.',
+                    tutor: 'busca quién provee la receta y qué datos del propietario y del animal deben figurar.',
+                    explanation: 'se dispensan en recetarios oficiales del Colegio de Veterinarios indicando la dosis y datos.',
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ['recet', 'ofici', 'dos', 'dispens', 'coleg', 'veterin', 'dat'];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'traffic',
+                    badge: 'prescripción por marca',
+                    title: 'cláusula de no sustitución',
+                    instruction: 'Marca afirmaciones sobre la indicación médica "No sustituir".',
+                    items: [
+                        { text: 'El médico puede usar esta fórmula para impedir el reemplazo.', color: 'green' },
+                        { text: 'El farmacéutico puede ignorar la frase si el paciente quiere ahorrar.', color: 'red' },
+                        { text: 'Es un mecanismo de reserva para el profesional prescriptor.', color: 'green' },
+                        { text: '"No sustituir" obliga a dispensar la marca comercial exacta.', color: 'green' }
+                    ].sort(() => Math.random() - 0.5),
+                    tutor: 'evalúa la autoridad del médico sobre la marca específica frente a la libertad de elección general.',
+                    explanation: 'la frase obliga a dispensar la marca comercial, siendo un mecanismo para no sustituir.'
+                },
+                {
+                    type: 'text',
+                    badge: 'auditoría interna',
+                    title: 'acondicionamiento de recetas',
+                    instruction: 'relata los pasos diarios para dejar listas las recetas validadas antes de enviarlas a liquidación.',
+                    tutor: 'visualiza la ubicación del comprobante fiscal y el método de pegado de los stickers del medicamento.',
+                    explanation: 'se debe adjuntar el ticket al dorso y pegar los troqueles con pegamento o cinta.',
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ['adjunt', 'tick', 'troquel', 'dors', 'peg', 'cint'];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'checklist',
+                    badge: 'identificación de datos',
+                    title: 'campos del médico',
+                    instruction: 'identifica los datos que el médico debió llenar oportunamente para que la receta sea válida.',
+                    items: [
+                        { text: 'Firma y sello', correct: true },
+                        { text: 'Fecha de prescripción', correct: true },
+                        { text: 'Nombre genérico', correct: true },
+                        { text: 'Color de ojos del paciente', correct: false }
+                    ].sort(() => Math.random() - 0.5),
+                    tutor: 'busca los requisitos fundamentales de una receta médica hecha en forma manual.',
+                    explanation: 'el médico debe completar la firma, la fecha y prescribir por nombre genérico.'
+                },
+                {
+                    type: 'text',
+                    badge: 'cierre administrativo',
+                    title: 'liquidación de lotes',
+                    instruction: 'explica qué constituye un "lote" de recetas y cómo se conforma para su presentación.',
+                    tutor: 'piensa en el grupo de documentos de una misma obra social en un rango de fechas determinado.',
+                    explanation: 'un lote agrupa recetas de la misma obra social en un rango de tiempo determinado.',
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ['recet', 'mism', 'tiemp', 'lot', 'grup', 'obr', 'soci'];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'traffic',
+                    badge: 'modernización del sistema',
+                    title: 'el uso del Token',
+                    instruction: 'Marca afirmaciones sobre la confirmación de recepción de medicamentos.',
+                    items: [
+                        { text: 'El Token confirma que el afiliado recibió los medicamentos.', color: 'green' },
+                        { text: 'Con el uso del Token, los troqueles de cartón serán innecesarios.', color: 'green' },
+                        { text: 'El Token es un código que solo el médico puede generar.', color: 'red' },
+                        { text: 'El Token reemplaza a la firma del farmacéutico en el libro.', color: 'red' }
+                    ].sort(() => Math.random() - 0.5),
+                    tutor: 'observa la tendencia tecnológica que busca eliminar el pegado físico de stickers en la receta.',
+                    explanation: 'el Token confirma la recepción y hará que los troqueles ya no sean necesarios.'
+                }
             ],
-            tutor: 'Repasá los requisitos de eficacia, seguridad, margen terapéutico y ausencia de abuso de la resolución DINAVISA.',
-            explanation: 'Los medicamentos de venta libre no requieren receta, se destinan a síntomas leves, deben demostrar seguridad, amplio margen terapéutico y no ser susceptibles de abuso.'
-        },
-        {
-            type: 'traffic',
-            badge: 'Info OTC',
-            title: 'Información en envases de venta libre',
-            instruction: 'Marca en verde requisitos de información para medicamentos de venta libre.',
-            items: [
-                { text: 'Información aprobada por DINAVISA en rótulo, estuche y prospecto', color: 'green' },
-                { text: 'Texto en idioma español y letra legible', color: 'green' },
-                { text: 'No es necesario inducir a consultar médico o farmacéutico', color: 'red' },
-                { text: 'Puede incluir pictogramas, íconos y colores para facilitar comprensión', color: 'green' }
-            ],
-            tutor: 'Pensá en la resolución que regula rótulos, estuches, prospectos y uso de QR para facilitar la comprensión.',
-            explanation: 'Los medicamentos de venta libre deben incluir información aprobada por DINAVISA, en español, legible, con elementos gráficos y recomendaciones de consultar al profesional de salud.'
-        },
-        {
-            type: 'text',
-            badge: 'Clases venta',
-            title: 'Condiciones de venta de medicamentos',
-            instruction: 'Nombra las tres condiciones generales de venta de medicamentos según la normativa.',
-            validation: (raw) => {
-                const v = normalizar(raw);
-                return (
-                    v.includes('venta libre') &&
-                    v.includes('receta') &&
-                    (v.includes('archivada') || v.includes('archiv'))
-                );
-            },
-            tutor: 'Recordá que la normativa distingue entre venta libre, venta bajo receta y venta bajo receta archivada.',
-            explanation: 'Las condiciones generales de venta son: venta libre, venta bajo receta y venta bajo receta archivada, según el riesgo y control requerido.'
-        },
-        {
-            type: 'checklist',
-            badge: 'Riesgo-beneficio',
-            title: 'Concepto de riesgo-beneficio',
-            instruction: 'Selecciona ideas que reflejan el concepto de riesgo-beneficio de los medicamentos.',
-            items: [
-                { text: 'Comparar efectos indeseables con el beneficio esperado', correct: true },
-                { text: 'Usar medicamentos solo cuando sean necesarios', correct: true },
-                { text: 'Ignorar los efectos adversos mientras el medicamento sea eficaz', correct: false },
-                { text: 'Aplicar el principio “primero, no hacer daño”', correct: true }
-            ],
-            tutor: 'Pensá en evaluar peligros y beneficios antes de decidir usar un medicamento.',
-            explanation: 'El riesgo-beneficio exige sopesar efectos indeseables frente a los beneficios esperados y usar medicamentos solo cuando el beneficio supera claramente al riesgo.'
-        },
-        {
-            type: 'traffic',
-            badge: 'Genéricos ley',
-            title: 'Ley de genéricos',
-            instruction: 'Marca en verde afirmaciones correctas sobre la Ley 2320/03 de genéricos.',
-            items: [
-                { text: 'Promueve la prescripción y uso de medicamentos por su nombre genérico', color: 'green' },
-                { text: 'Obliga a consignar el nombre genérico en envase primario y secundario', color: 'green' },
-                { text: 'Prohíbe totalmente el uso de nombres comerciales', color: 'red' },
-                { text: 'Permite al paciente elegir la marca y precio dentro de alternativas equivalentes', color: 'green' }
-            ],
-            tutor: 'Recordá que la ley busca facilitar el acceso y la elección informada del paciente.',
-            explanation: 'La Ley 2320/03 promueve la utilización de medicamentos por su nombre genérico, exige que figure en envases y permite al paciente elegir entre distintas marcas equivalentes.'
-        },
-        {
-            type: 'text',
-            badge: 'Expendio',
-            title: 'Información en el expendio',
-            instruction: '¿Qué obligación tiene la farmacia respecto a informar sobre opciones de especialidades al paciente?',
-            validation: (raw) => {
-                const v = normalizar(raw);
-                return (
-                    v.includes('inform') &&
-                    (v.includes('mismo principio activo') || v.includes('mismo principio') || v.includes('combinaci') || v.includes('precios'))
-                );
-            },
-            tutor: 'Pensá en informar otras especialidades con el mismo principio activo y sus distintos precios.',
-            explanation: 'En el expendio, la farmacia debe informar al público todas las especialidades con el mismo principio activo o combinación y los distintos precios de esos productos.'
-        }
-    ],
-
-    // ===================== ANÁLISIS =====================
-    analisis: [
-        {
-            type: 'text',
-            badge: 'Principio activo',
-            title: 'Principio activo y excipiente',
-            instruction: 'Explica la diferencia entre principio activo y excipiente en un medicamento.',
-            validation: (raw) => {
-                const v = normalizar(raw);
-                return (
-                    (v.includes('sustancia') || v.includes('química') || v.includes('farmacol')) &&
-                    (v.includes('efecto') || v.includes('terapéut') || v.includes('tratam')) &&
-                    (v.includes('inerte') || v.includes('vehículo') || v.includes('forma') || v.includes('estabilidad'))
-                );
-            },
-            tutor: 'Pensá en qué componente produce el efecto terapéutico y cuál solo da forma y estabilidad.',
-            explanation: 'El principio activo es la sustancia que ejerce el efecto farmacológico, mientras que el excipiente es una sustancia inerte que sirve de vehículo y aporta forma, volumen, sabor y estabilidad.'
-        },
-        {
-            type: 'checklist',
-            badge: 'Formas',
-            title: 'Formas farmacéuticas principales',
-            instruction: 'Selecciona ejemplos de formas farmacéuticas según el manual.',
-            items: [
-                { text: 'Comprimidos y cápsulas', correct: true },
-                { text: 'Jarabes, elixires y suspensiones', correct: true },
-                { text: 'Pomadas, cremas y geles', correct: true },
-                { text: 'Documentos administrativos', correct: false }
-            ],
-            tutor: 'Repasá la clasificación en formas sólidas, líquidas, semisólidas y gaseosas.',
-            explanation: 'Las formas farmacéuticas incluyen presentaciones sólidas como comprimidos y cápsulas, líquidas como jarabes, y semisólidas como pomadas y cremas, entre otras.'
-        },
-        {
-            type: 'traffic',
-            badge: 'Formas sólidas',
-            title: 'Ventajas de formas sólidas orales',
-            instruction: 'Marca en verde ventajas típicas de las formas sólidas orales.',
-            items: [
-                { text: 'Mayor estabilidad química por menor contenido de agua', color: 'green' },
-                { text: 'Permiten enmascarar sabores desagradables', color: 'green' },
-                { text: 'Son imposibles de dosificar con precisión', color: 'red' },
-                { text: 'Pueden regular la liberación del principio activo', color: 'green' }
-            ],
-            tutor: 'Pensá en la estabilidad, el sabor y la posibilidad de liberar el fármaco de forma modificada.',
-            explanation: 'Las formas sólidas orales suelen ser más estables, permiten enmascarar sabores y posibilitan ajustes en la velocidad de liberación del principio activo.'
-        },
-        {
-            type: 'text',
-            badge: 'Modificada',
-            title: 'Liberación modificada',
-            instruction: 'Con tus palabras: ¿qué significa que una forma farmacéutica tenga liberación modificada?',
-            validation: (raw) => {
-                const v = normalizar(raw);
-                return (
-                    v.includes('velocidad') ||
-                    v.includes('tiempo') ||
-                    v.includes('retard') ||
-                    v.includes('control') ||
-                    v.includes('lugar de liberaci') ||
-                    v.includes('picos plasmáticos') ||
-                    v.includes('concentraci') && v.includes('plasm')
-                );
-            },
-            tutor: 'Pensá en formas diseñadas para cambiar la velocidad o el lugar donde se libera el fármaco respecto de la liberación inmediata.',
-            explanation: 'La liberación modificada implica que la forma farmacéutica está diseñada para cambiar la velocidad o el lugar de liberación del principio activo, prolongando el efecto o protegiéndolo del medio gástrico.'
-        },
-        {
-            type: 'checklist',
-            badge: 'Retard/Control',
-            title: 'Retard y liberación controlada',
-            instruction: 'Selecciona afirmaciones correctas sobre formas retard y de liberación controlada.',
-            items: [
-                { text: 'Las formas de liberación retardada liberan el fármaco en un momento distinto al de la administración', correct: true },
-                { text: 'Las formas de liberación controlada prolongan el efecto terapéutico', correct: true },
-                { text: 'Las formas de acción sostenida buscan una velocidad de liberación constante', correct: true },
-                { text: 'No existe diferencia entre liberación inmediata y modificada', correct: false }
-            ],
-            tutor: 'Recordá la clasificación en liberación retardada, controlada, sostenida y prolongada.',
-            explanation: 'Las formas retard liberan el fármaco más adelante, mientras que las de liberación controlada buscan prolongar el efecto y, en algunos casos, mantener niveles plasmáticos más constantes.'
-        },
-        {
-            type: 'traffic',
-            badge: 'OTC requisitos',
-            title: 'Requisitos de venta libre',
-            instruction: 'Marca en verde requisitos normativos para que un medicamento sea de venta libre.',
-            items: [
-                { text: 'Demostrar eficacia y seguridad a lo largo del tiempo', color: 'green' },
-                { text: 'Destinarse a enfermedades leves y autolimitadas', color: 'green' },
-                { text: 'Poseer propiedades genotóxicas o carcinogénicas comprobadas', color: 'red' },
-                { text: 'Tener amplio margen terapéutico y no generar dependencia', color: 'green' }
-            ],
-            tutor: 'Repasá la resolución DINAVISA que lista condiciones como margen terapéutico, ausencia de toxicidad reproductiva y de abuso.',
-            explanation: 'Un medicamento de venta libre debe demostrar eficacia y seguridad, dirigirse a cuadros leves, poseer amplio margen terapéutico y no ser causa de abuso o dependencia.'
-        },
-        {
-            type: 'checklist',
-            badge: 'Receta/Archivada',
-            title: 'Venta bajo receta y receta archivada',
-            instruction: 'Selecciona características propias de cada condición de venta.',
-            items: [
-                { text: 'Bajo receta archivada: uso bajo rigurosa prescripción y vigilancia por peligrosidad', correct: true },
-                { text: 'Bajo receta archivada: la receta debe conservarse en la farmacia', correct: true },
-                { text: 'Bajo receta: permite despachar más de una vez con prescripción médica', correct: true },
-                { text: 'Bajo receta: nunca requiere control posterior del uso', correct: false }
-            ],
-            tutor: 'Pensá en el mayor control exigido para recetas archivadas en comparación con la receta común.',
-            explanation: 'La receta archivada se reserva a medicamentos de mayor peligrosidad que requieren prescripción rigurosa y conservación de la receta, mientras que la receta simple permite reiterar despachos según indicación.'
-        },
-        {
-            type: 'text',
-            badge: 'OTC farmacias',
-            title: 'Dispensación de OTC en farmacias',
-            instruction: '¿Dónde pueden dispensarse legalmente las especialidades farmacéuticas de venta libre?',
-            validation: (raw) => {
-                const v = normalizar(raw);
-                return (
-                    v.includes('farmac') &&
-                    (v.includes('habilit') || v.includes('dinavisa') || v.includes('direccion nacional de vigilancia sanitaria'))
-                );
-            },
-            tutor: 'Pensá en la resolución que establece que solo las farmacias habilitadas pueden vender OTC.',
-            explanation: 'Las especialidades farmacéuticas de venta libre solo pueden dispensarse en farmacias habilitadas por la Dirección Nacional de Vigilancia Sanitaria.'
-        },
-        {
-            type: 'traffic',
-            badge: 'Genérico práctica',
-            title: 'Prescripción y sustitución por genérico',
-            instruction: 'Marca en verde afirmaciones correctas sobre uso de genéricos.',
-            items: [
-                { text: 'El médico debe consignar el nombre genérico en la receta', color: 'green' },
-                { text: 'El farmacéutico puede sustituir la marca por otra equivalente con acuerdo del paciente', color: 'green' },
-                { text: 'El médico puede impedir la sustitución indicando “no sustituir”', color: 'green' },
-                { text: 'El paciente no tiene derecho a elegir entre marcas con el mismo principio activo', color: 'red' }
-            ],
-            tutor: 'Recordá el rol del prescriptor, del farmacéutico y el derecho del paciente a elegir.',
-            explanation: 'La normativa permite y promueve la prescripción por genérico, la sustitución por el farmacéutico con acuerdo del paciente y ofrece al médico la opción de impedirla mediante “no sustituir”.'
-        }
-    ],
-
-    // ===================== ESCENARIOS =====================
-    escenarios: [
-        {
-            type: 'text',
-            badge: 'Genérico vs marca',
-            title: 'Escenario de sustitución por genérico',
-            instruction: 'Un paciente trae una receta con una marca comercial y te pregunta si hay una opción más económica. ¿Qué pasos realizás según la normativa de genéricos?',
-            validation: (raw) => {
-                const v = normalizar(raw);
-                return (
-                    v.includes('inform') &&
-                    (v.includes('nombre gen') || v.includes('principio activo')) &&
-                    (v.includes('opcion') || v.includes('opción') || v.includes('alternativa')) &&
-                    (v.includes('precio') || v.includes('cost')) &&
-                    (v.includes('acuerdo') || v.includes('consent'))
-                );
-            },
-            tutor: 'Pensá en informar todas las especialidades con el mismo principio activo, sus precios y en acordar la sustitución con el paciente si no dice “no sustituir”.',
-            explanation: 'La farmacia debe informar alternativas con el mismo principio activo y distintos precios, y el farmacéutico puede sustituir la marca por otra equivalente con el acuerdo del paciente, salvo indicación de “no sustituir”.'
-        },
-        {
-            type: 'traffic',
-            badge: 'Riesgo vacunas',
-            title: 'Riesgo-beneficio: vacunas',
-            instruction: 'Marca en verde afirmaciones correctas sobre riesgo-beneficio de las vacunas.',
-            items: [
-                { text: 'Pueden producir fiebre como efecto indeseable', color: 'green' },
-                { text: 'Protegen contra enfermedades graves', color: 'green' },
-                { text: 'El beneficio supera claramente al riesgo en la mayoría de los casos', color: 'green' },
-                { text: 'No deben usarse jamás por tener algún efecto indeseable', color: 'red' }
-            ],
-            tutor: 'Pensá en el ejemplo del manual donde la protección frente a enfermedades graves pesa más que la fiebre.',
-            explanation: 'Aunque las vacunas pueden provocar fiebre, el beneficio de prevenir enfermedades graves hace que su uso sea recomendado cuando la relación riesgo-beneficio es favorable.'
-        },
-        {
-            type: 'checklist',
-            badge: 'Riesgo embarazo',
-            title: 'Riesgo-beneficio en embarazo',
-            instruction: 'Selecciona afirmaciones correctas sobre el uso de medicamentos en embarazadas según el ejemplo del manual.',
-            items: [
-                { text: 'Algunos antibióticos como tetraciclinas pueden dañar al feto', correct: true },
-                { text: 'Si el riesgo para el bebé es mayor que el beneficio para la madre, no debe usarse el medicamento', correct: true },
-                { text: 'El embarazo obliga a evitar siempre cualquier medicación', correct: false },
-                { text: 'Debe evaluarse cuidadosamente el riesgo-beneficio antes de indicar un fármaco en embarazo', correct: true }
-            ],
-            tutor: 'Recordá el ejemplo de infección leve tratada con tetraciclina en una mujer embarazada.',
-            explanation: 'En el embarazo, si el riesgo de un medicamento para el feto supera el beneficio esperado, no debe utilizarse, aplicando la evaluación riesgo-beneficio.'
-        },
-        {
-            type: 'text',
-            badge: 'OTC mostrador',
-            title: 'Escenario de venta libre',
-            instruction: 'Un cliente solicita un medicamento de venta libre para un síntoma leve. ¿Qué aspectos informativos debés cubrir antes de entregarlo?',
-            validation: (raw) => {
-                const v = normalizar(raw);
-                return (
-                    v.includes('modo de uso') ||
-                    v.includes('posolog') ||
-                    v.includes('dosis') ||
-                    v.includes('tiempo') ||
-                    v.includes('advert') ||
-                    v.includes('consulta') ||
-                    v.includes('medico') ||
-                    v.includes('farmaceut')
-                );
-            },
-            tutor: 'Pensá en explicar dosis, duración, posibles riesgos y cuándo consultar al médico o farmacéutico.',
-            explanation: 'La entrega de un medicamento de venta libre debe incluir explicación de posología, duración del tratamiento, advertencias y la recomendación de consultar al profesional ante dudas o falta de mejoría.'
-        },
-        {
-            type: 'traffic',
-            badge: 'OTC requisitos2',
-            title: 'Condiciones de dispensación de OTC',
-            instruction: 'Marca en verde enunciados correctos sobre la dispensación de medicamentos de venta libre.',
-            items: [
-                { text: 'Solo pueden dispensarse en farmacias habilitadas', color: 'green' },
-                { text: 'La farmacia debe contar con un sistema de vigilancia post-comercialización', color: 'green' },
-                { text: 'Pueden venderse libremente en cualquier comercio sin control', color: 'red' },
-                { text: 'La farmacia debe monitorear alertas sanitarias internacionales del producto', color: 'green' }
-            ],
-            tutor: 'Repasá las resoluciones DINAVISA sobre venta libre y vigilancia post-comercialización.',
-            explanation: 'Las especialidades de venta libre se dispensan solo en farmacias habilitadas que implementan un sistema de vigilancia post-comercialización y monitorean alertas sanitarias.'
-        },
-        {
-            type: 'checklist',
-            badge: 'Receta archivo',
-            title: 'Manejo de receta archivada',
-            instruction: 'Selecciona prácticas correctas respecto a las recetas archivadas.',
-            items: [
-                { text: 'Conservar las recetas archivadas durante al menos dos años', correct: true },
-                { text: 'Numerar las recetas de archivo de manera correlativa', correct: true },
-                { text: 'Permitir el uso de fotocopias de recetas para estupefacientes', correct: false },
-                { text: 'Registrar las recetas en los libros correspondientes (recetario, psicotrópicos, estupefacientes)', correct: true }
-            ],
-            tutor: 'Pensá en conservación, numeración y registro en libros obligatorios.',
-            explanation: 'Las recetas archivadas deben mantenerse dos años, numerarse correlativamente y asentarse en los libros recetario, psicotrópicos o estupefacientes según corresponda.'
-        },
-        {
-            type: 'text',
-            badge: 'No sustituir',
-            title: 'Respeto de “no sustituir”',
-            instruction: 'Un médico prescribe un medicamento por nombre genérico y marca, agregando “no sustituir”. ¿Qué implica esto para la dispensación?',
-            validation: (raw) => {
-                const v = normalizar(raw);
-                return (
-                    v.includes('no sustituir') &&
-                    (v.includes('respeta') || v.includes('oblig') || v.includes('no cambiar') || v.includes('no puede sustituir'))
-                );
-            },
-            tutor: 'Pensá en el mecanismo que reserva al prescriptor la posibilidad de impedir la sustitución.',
-            explanation: 'La mención “no sustituir” en la receta indica que el farmacéutico no debe cambiar la marca prescrita, respetando la decisión del profesional.'
-        },
-        {
-            type: 'traffic',
-            badge: 'Libros',
-            title: 'Libros de uso obligatorio',
-            instruction: 'Marca en verde enunciados correctos sobre libros obligatorios en farmacia.',
-            items: [
-                { text: 'Libro Recetario: asienta recetas con psicotrópicos, estupefacientes y sustancias controladas', color: 'green' },
-                { text: 'Libro de Psicotrópicos: registra fármacos de listas II, III y IV', color: 'green' },
-                { text: 'Libro de Estupefacientes: registra medicamentos de listas I, II y III', color: 'green' },
-                { text: 'Llevar estos libros es opcional según el criterio de la farmacia', color: 'red' }
-            ],
-            tutor: 'Recordá que el registro de estos movimientos es obligatorio en todo el país.',
-            explanation: 'Todas las farmacias deben llevar libros específicos para recetario general, psicotrópicos y estupefacientes, registrando los movimientos de estos medicamentos controlados.'
-        },
-        {
-            type: 'checklist',
-            badge: 'Rol auxiliar',
-            title: 'Rol del auxiliar normativo',
-            instruction: 'Selecciona funciones relacionadas con los aspectos normativos que corresponden al auxiliar de farmacia.',
-            items: [
-                { text: 'Respetar las condiciones de venta (libre, receta, receta archivada)', correct: true },
-                { text: 'Consultar al farmacéutico ante dudas sobre psicotrópicos y estupefacientes', correct: true },
-                { text: 'Ignorar las restricciones legales si el paciente insiste', correct: false },
-                { text: 'Colaborar en el correcto archivo y registro de recetas y libros', correct: true }
-            ],
-            tutor: 'Pensá en que tu función se basa en cumplir y apoyar las normas vigentes.',
-            explanation: 'El auxiliar debe cumplir las condiciones de venta, colaborar en el archivo y registro y derivar dudas sobre medicamentos controlados al farmacéutico responsable.'
-        },
-        {
-            type: 'text',
-            badge: 'Derechos',
-            title: 'Derechos del paciente-usuario',
-            instruction: 'Menciona un derecho del paciente-usuario relacionado con la elección de medicamentos y su información.',
-            validation: (raw) => {
-                const v = normalizar(raw);
-                return (
-                    v.includes('derecho') &&
-                    (v.includes('elegir') || v.includes('escoger') || v.includes('marca') || v.includes('precio') || v.includes('informac'))
-                );
-            },
-            tutor: 'Pensá en el derecho a escoger entre marcas alternativas y a recibir información clara sobre precio y uso.',
-            explanation: 'El paciente tiene derecho a ser informado sobre alternativas con el mismo principio activo, sus precios, y a escoger la marca que se ajuste a sus posibilidades y preferencias.'
-        }
-    ],
-
-    // ===================== PRÁCTICA =====================
-    practica: [
-        {
-            type: 'checklist',
-            badge: 'Clasificación',
-            title: 'Clasificar condiciones de venta',
-            instruction: 'Según cada caso, selecciona la condición de venta más probable.',
-            items: [
-                { text: 'Antibiótico inyectable de uso hospitalario (alta peligrosidad)', correct: true },
-                { text: 'Analgésico simple para dolor leve (uso corto plazo)', correct: true },
-                { text: 'Ansiolítico con potencial de dependencia', correct: true },
-                { text: 'Complejo vitamínico para uso nutricional general', correct: true }
-            ],
-            tutor: 'Pensá qué medicamentos van a receta archivada, receta simple o venta libre por su perfil de riesgo.',
-            explanation: 'Los medicamentos se clasifican en venta libre, bajo receta o receta archivada según su riesgo, potencial de abuso y necesidad de vigilancia médica.'
-        },
-        {
-            type: 'text',
-            badge: 'Consejo OTC',
-            title: 'Consejo sobre medicamento de venta libre',
-            instruction: 'Redacta un breve consejo que darías a un paciente que compra un analgésico de venta libre para dolor de cabeza frecuente.',
-            validation: (raw) => {
-                const v = normalizar(raw);
-                return (
-                    v.includes('no exced') ||
-                    v.includes('dosis') ||
-                    v.includes('dias') ||
-                    v.includes('consult') ||
-                    v.includes('persist') ||
-                    v.includes('empeora')
-                );
-            },
-            tutor: 'Incluí advertencias sobre no prolongar el uso, respetar dosis y consultar si el dolor persiste.',
-            explanation: 'El consejo debe enfatizar el uso responsable, la duración limitada del tratamiento y la consulta médica ante persistencia o empeoramiento de los síntomas.'
-        },
-        {
-            type: 'blanks',
-            badge: 'Componentes med',
-            title: 'Componentes de un medicamento',
-            instruction: 'Completa: un medicamento está formado por ______ activo(s) y uno o más ______ que actúan como vehículo.',
-            blanks: ['principios', 'excipientes'],
-            tutor: 'Recordá la dupla principio activo – excipiente en la definición de medicamento.',
-            explanation: 'La composición básica de un medicamento incluye uno o varios principios activos y excipientes que sirven de vehículo y aportan estabilidad y forma farmacéutica.'
-        },
-        {
-            type: 'traffic',
-            badge: 'Formas práctica',
-            title: 'Identificar formas farmacéuticas',
-            instruction: 'Marca en verde las opciones que correspondan a formas farmacéuticas correctamente descritas.',
-            items: [
-                { text: 'Jarabe: solución acuosa edulcorada de uso oral', color: 'green' },
-                { text: 'Cápsula: receptáculo rígido o blando que contiene una dosis de fármaco', color: 'green' },
-                { text: 'Pomada: forma semisólida con base grasa y hasta 40% de agua', color: 'green' },
-                { text: 'Boleta de compra: forma farmacéutica sólida', color: 'red' }
-            ],
-            tutor: 'Repasá ejemplos de formas sólidas, líquidas y semisólidas que figuran en el manual.',
-            explanation: 'Cada forma farmacéutica tiene características de presentación y uso específicas, como jarabes, cápsulas y pomadas, descritas en la normativa.'
-        },
-        {
-            type: 'checklist',
-            badge: 'OTC checklist',
-            title: 'Checklist para dispensar venta libre',
-            instruction: 'Selecciona pasos que conviene seguir al dispensar un medicamento de venta libre.',
-            items: [
-                { text: 'Confirmar que el síntoma sea leve y reconocible', correct: true },
-                { text: 'Verificar contraindicaciones básicas o medicamentos concomitantes', correct: true },
-                { text: 'Entregar sin ninguna explicación sobre uso y riesgos', correct: false },
-                { text: 'Indicar cuándo debe consultar a un médico si no mejora', correct: true }
-            ],
-            tutor: 'Pensá en la responsabilidad de la farmacia al entregar un producto sin receta.',
-            explanation: 'La dispensación responsable de OTC incluye verificar que el caso sea adecuado para autotratamiento e informar al paciente sobre uso y signos de alarma.'
-        },
-        {
-            type: 'text',
-            badge: 'Envase',
-            title: 'Envase primario y secundario',
-            instruction: 'Define qué es el envase primario y el envase secundario de un medicamento y da un ejemplo de cada uno.',
-            validation: (raw) => {
-                const v = normalizar(raw);
-                return (
-                    v.includes('conten') &&
-                    v.includes('direct') &&
-                    (v.includes('frasco') || v.includes('blister') || v.includes('blíster')) &&
-                    (v.includes('caja') || v.includes('estuche') || v.includes('embalaje'))
-                );
-            },
-            tutor: 'Recordá que el primario contiene directamente el medicamento y el secundario es la caja que lo agrupa.',
-            explanation: 'El envase primario es el que contiene directamente el medicamento, como un frasco o blíster, mientras que el secundario es la caja o estuche que lo protege y aporta información adicional.'
-        },
-        {
-            type: 'traffic',
-            badge: 'Legible',
-            title: 'Legibilidad de la información',
-            instruction: 'Marca en verde prácticas correctas respecto al diseño de la información para el paciente.',
-            items: [
-                { text: 'Usar tipografía y tamaño de letra legible', color: 'green' },
-                { text: 'Incluir información solo en idioma extranjero', color: 'red' },
-                { text: 'Utilizar pictogramas e íconos para facilitar la comprensión', color: 'green' },
-                { text: 'Omitir datos clave para que el envase se vea más “limpio”', color: 'red' }
-            ],
-            tutor: 'Repasá los lineamientos para rótulo, estuche y prospecto de productos de venta libre.',
-            explanation: 'La normativa exige información clara, en español, con letra legible y elementos visuales que ayuden al usuario a comprender el uso correcto del medicamento.'
-        },
-        {
-            type: 'checklist',
-            badge: 'Archivar',
-            title: 'Buenas prácticas de archivo',
-            instruction: 'Selecciona prácticas adecuadas para el archivo de recetas controladas.',
-            items: [
-                { text: 'Archivar recetas originales, no fotocopias', correct: true },
-                { text: 'Ordenar correlativamente según el número asignado', correct: true },
-                { text: 'Conservar las recetas al menos por dos años', correct: true },
-                { text: 'Destruir recetas sin intervención de la autoridad sanitaria', correct: false }
-            ],
-            tutor: 'Pensá en los tiempos y formas de conservación exigidos para recetas de psicotrópicos y estupefacientes.',
-            explanation: 'Las recetas de medicamentos controlados se archivan en original, numeradas y conservadas durante al menos dos años, con destrucción solo autorizada por la autoridad sanitaria.'
-        },
-        {
-            type: 'text',
-            badge: 'Caso libro',
-            title: 'Registro en libros obligatorios',
-            instruction: 'Describe brevemente cómo registrarías una receta de un psicotrópico de Lista III en los libros de la farmacia.',
-            validation: (raw) => {
-                const v = normalizar(raw);
-                return (
-                    v.includes('libro') &&
-                    (v.includes('psicotrop') || v.includes('psicotr')) &&
-                    (v.includes('recetario') || v.includes('registro')) &&
-                    (v.includes('fecha') || v.includes('numero') || v.includes('paciente') || v.includes('cantidad'))
-                );
-            },
-            tutor: 'Incluí datos como número de receta, fecha, paciente, medicamento y cantidad, y en qué libro se asienta.',
-            explanation: 'El registro en libros implica anotar en el recetario y libro de psicotrópicos los datos de la receta, paciente, medicamento, cantidad y fecha de dispensación.'
-        },
-        {
-            type: 'checklist',
-            badge: 'Primero no dañar',
-            title: 'Aplicar “primero, no hacer daño”',
-            instruction: 'Selecciona decisiones prácticas que respetan el principio de “primero, no hacer daño”.',
-            items: [
-                { text: 'Evitar dispensar un medicamento si el riesgo supera el beneficio esperado', correct: true },
-                { text: 'Derivar al médico cuando el cuadro excede un problema leve', correct: true },
-                { text: 'Aceptar siempre la elección del paciente aunque contradiga la normativa', correct: false },
-                { text: 'Explicar efectos adversos relevantes de un medicamento de uso complejo', correct: true }
-            ],
-            tutor: 'Recordá que el objetivo central de las normas es proteger la salud del paciente.',
-            explanation: 'Aplicar el principio “primero, no hacer daño” implica evaluar riesgos, respetar la normativa y derivar cuando es necesario para proteger al paciente.'
-        }
-    ]
-};
+            practica: [
+                {
+                    type: 'checklist',
+                    badge: 'auditoría de recepción',
+                    title: 'control de recetas manuales',
+                    instruction: 'identifica los pasos secuenciales para controlar una receta manuscrita antes de facturarla.',
+                    items: [
+                        { text: 'Verificar número de afiliado', correct: true },
+                        { text: 'Controlar fecha de prescripción', correct: true },
+                        { text: 'Comprobar diagnóstico', correct: true },
+                        { text: 'Verificar talla de calzado del médico', correct: false }
+                    ].sort(() => Math.random() - 0.5),
+                    tutor: 'sigue el protocolo de las consideraciones generales para despachar recetas de obras sociales.',
+                    explanation: 'se debe verificar el número de afiliado, la fecha y la presencia del diagnóstico.'
+                },
+                {
+                    type: 'text',
+                    badge: 'técnica de validación',
+                    title: 'carga de datos en software',
+                    instruction: 'detalla qué datos solicita el software de la farmacia para autorizar una receta manual.',
+                    tutor: 'busca los campos obligatorios que permiten al gerenciador identificar al médico y al paciente.',
+                    explanation: 'solicita el número de matrícula médica, la fecha de receta y el número de afiliado.',
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ['matricul', 'fech', 'numer', 'softw', 'autoriz', 'recet', 'afili'];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'blanks',
+                    anyOrder: false,
+                    badge: 'registros obligatorios',
+                    title: 'libros de la farmacia',
+                    instruction: 'Completar la frase.<br><br>en el Libro ______ se asientan psicotrópicos y estupefacientes, mientras el libro de ______ es solo para fármacos de Lista II.',
+                    blanks: ['Recetario', 'Psicotrópicos'],
+                    tutor: 'identifica los cuadernos legales donde el profesional farmacéutico debe registrar el movimiento diario.',
+                    explanation: 'las recetas se pasan al Libro Recetario y específicamente al de Psicotrópicos según corresponda.'
+                },
+                {
+                    type: 'traffic',
+                    badge: 'proceso de facturación',
+                    title: 'pasos de la dispensa',
+                    instruction: 'Marca el orden correcto de las acciones en el mostrador.',
+                    items: [
+                        { text: 'Primero se valida y luego se emite el ticket fiscal.', color: 'green' },
+                        { text: 'El ticket fiscal debe ser firmado por el afiliado o tercero.', color: 'green' },
+                        { text: 'Los troqueles se pegan antes de realizar la validación.', color: 'red' },
+                        { text: 'No es necesario que el afiliado aclare su DNI en el dorso.', color: 'red' }
+                    ].sort(() => Math.random() - 0.5),
+                    tutor: 'visualiza la secuencia desde la autorización on-line hasta la firma final de conformidad del paciente.',
+                    explanation: 'el proceso incluye validar, emitir el ticket y hacerlo firmar por el receptor.'
+                },
+                {
+                    type: 'text',
+                    badge: 'manejo de IMED',
+                    title: 'cierre de presentación',
+                    instruction: 'describe los pasos finales en la plataforma web para enviar las recetas al cobro.',
+                    tutor: 'piensa en los documentos que se imprimen y se adjuntan a las bolsas de recetas físicas.',
+                    explanation: 'se generan planillas de los cierres de lote para la liquidación y posterior cobro.',
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ['planill', 'cierr', 'cobr', 'plataform', 'envi', 'recet', 'liquid'];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'checklist',
+                    badge: 'control de psicotrópicos',
+                    title: 'clasificación por listas',
+                    instruction: 'identifica las condiciones de expendio para las distintas listas de psicotrópicos.',
+                    items: [
+                        { text: 'Lista I (Uso prohibido)', correct: true },
+                        { text: 'Lista II (Receta oficial por triplicado)', correct: true },
+                        { text: 'Listas III y IV (Receta archivada manuscrita)', correct: true },
+                        { text: 'Lista II (Venta libre)', correct: false }
+                    ].sort(() => Math.random() - 0.5),
+                    tutor: 'busca las diferencias entre la prohibición absoluta y los tipos de formularios de archivo.',
+                    explanation: 'la lista I es prohibida, la II requiere receta por triplicado y las III/IV receta archivada.'
+                },
+                {
+                    type: 'text',
+                    badge: 'acondicionamiento físico',
+                    title: 'pegado de troqueles',
+                    instruction: 'explica la forma correcta de adherir los troqueles a la receta según las normas de auditoría.',
+                    tutor: 'busca dónde deben ubicarse para no interferir con la lectura del documento legal.',
+                    explanation: 'se pegan en una zona que no tape los datos usando pegamento o cinta transparente.',
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ['zon', 'dat', 'cint', 'peg', 'tap', 'transpar'];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'traffic',
+                    badge: 'procesos on-line',
+                    title: 'uso del CAD en PAMI',
+                    instruction: 'Marca reglas sobre el Comprobante de Autorización de Dispensa.',
+                    items: [
+                        { text: 'El CAD reemplaza a la receta física en el sistema de PAMI.', color: 'green' },
+                        { text: 'Los troqueles se pegan al final del mismo CAD.', color: 'green' },
+                        { text: 'El CAD no requiere firma del farmacéutico ni sello.', color: 'red' },
+                        { text: 'En el CAD deben figurar los datos de quien retira.', color: 'green' }
+                    ].sort(() => Math.random() - 0.5),
+                    tutor: 'identifica al CAD como el documento central de la receta digital donde se asienta la entrega efectiva.',
+                    explanation: 'el CAD es el soporte físico para los troqueles y debe llevar la firma del afiliado.'
+                },
+                {
+                    type: 'text',
+                    badge: 'validación manual',
+                    title: 'declaración de dispensa',
+                    instruction: 'explica cuándo se utiliza la opción de "Declaración de dispensa" en los validadores web.',
+                    tutor: 'considera las recetas que ya vienen autorizadas previamente por la obra social de forma escrita.',
+                    explanation: 'se usa para cargar recetas que tienen una autorización manual previa de la obra social.',
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ['recet', 'autoriz', 'manu', 'carg', 'previ', 'obr'];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'checklist',
+                    badge: 'suministros legales',
+                    title: 'vales oficiales de compra',
+                    items: [
+                        { text: 'Formato varía por provincia', correct: true },
+                        { text: 'Guardar facturas por dos años', correct: true },
+                        { text: 'Vales ordenados correlativamente', correct: true },
+                        { text: 'Vales intercambiables entre categorías', correct: false }
+                    ].sort(() => Math.random() - 0.5),
+                    instruction: 'selecciona las características de los vales utilizados para adquirir estupefacientes y psicotrópicos.',
+                    tutor: 'busca las normas de seguridad para la adquisición de productos de control especial a droguerías.',
+                    explanation: 'el formato es por provincia, se archivan facturas y los vales deben estar ordenados.'
+                }
+            ]
+        };
 
         let currentModule = '';
         let currentIndex = 0;
@@ -1142,7 +1096,7 @@ const modules = {
                 // Reproducir "lolograste.mp3" al terminar TODAS las preguntas
                 playAudio('lolograste');
                 playSound('success');
-                alert('¡Excelente! Completaste este bloque.');
+                alert('¡Excelente! Completaste este bloque de repaso.');
                 setTimeout(() => {
                     location.reload();
                 }, 2000);
@@ -1168,6 +1122,7 @@ const modules = {
                 });
                 html += `</div>`;
             } else if (data.type === 'traffic') {
+                trafficAns = {};
                 data.items.forEach((item, i) => {
                     html += `<div class="traffic-row" id="row-${i}">
                                 <span>${item.text}</span>
@@ -1234,10 +1189,27 @@ const modules = {
             } else if (data.type === 'blanks') {
                 const inputs = document.querySelectorAll('.fill-input');
                 let hits = 0;
+                let usedAnswers = [];
                 inputs.forEach(inp => {
-                    const v = normalizar(inp.value);
-                    const ans = normalizar(inp.dataset.ans);
-                    if (v.length > 1 && ans.startsWith(v.slice(0, Math.max(2, Math.min(v.length, ans.length))))) hits++;
+                    const v = normalizar(inp.value.trim());
+                    if (v.length > 0) {
+                        if (data.anyOrder) {
+                            const matchedIdx = data.blanks.findIndex((ans, idx) => {
+                                if (usedAnswers.includes(idx)) return false;
+                                const normAns = normalizar(ans.trim());
+                                return (normAns === v || (v.length > 1 && normAns.startsWith(v.slice(0, Math.max(2, Math.min(v.length, normAns.length))))));
+                            });
+                            if (matchedIdx !== -1) {
+                                hits++;
+                                usedAnswers.push(matchedIdx);
+                            }
+                        } else {
+                            const ans = normalizar(inp.dataset.ans.trim());
+                            if (ans === v || (v.length > 1 && ans.startsWith(v.slice(0, Math.max(2, Math.min(v.length, ans.length)))))) {
+                                hits++;
+                            }
+                        }
+                    }
                 });
                 isCorrect = (hits === data.blanks.length);
             } else if (data.type === 'traffic') {
@@ -1269,11 +1241,11 @@ const modules = {
                 if (attemptCount < 2) {
                     playAudio('error1');
                     feedback.className = 'feedback-area feedback-retry';
-                    feedback.innerHTML = `<strong>Buen intento.</strong> Revisá tu respuesta. Pista: ${data.tutor}`;
+                    feedback.innerHTML = `<strong>Buen intento.</strong> Revisa tu respuesta. Pista: ${data.tutor}`;
                 } else {
                     playAudio('error2');
                     feedback.className = 'feedback-area feedback-fail';
-                    feedback.innerHTML = `<strong>No pasa nada, aprendamos juntos:</strong><br>${data.explanation}`;
+                    feedback.innerHTML = `<strong>Sigamos adelante para aprender juntos:</strong><br>${data.explanation}`;
                     document.getElementById('btnCheck').innerText = 'Entendido, continuar →';
                     document.getElementById('btnCheck').onclick = () => { currentIndex++; loadActivity(); };
                 }
@@ -1281,7 +1253,6 @@ const modules = {
         }
 
         function replayTutorMessage() {
-            // Replay del último audio de módulo reproducido
             if (lastAudioModule) {
                 const audioKey = moduloAudioMap[lastAudioModule];
                 if (audioKey) {
